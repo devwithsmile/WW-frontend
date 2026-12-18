@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import landingPageimage from "../../assets/landingPageImage.png";
+import shraddhaProfileImage from "../../assets/images/shraddha.jpeg";
 import devProfileImage from "../../assets/images/devsmile.jpg";
 import profilePic from "../../assets/profileP.jpg";
 // there is className called width-change in this File. we need to increase its width to make the page more appealing
@@ -165,11 +166,11 @@ function LandingPage() {
           <div className="flex flex-wrap justify-center mb-24 text-center">
             <div className="w-full px-4 lg:w-6/12">
               <h2 className="text-4xl font-semibold text-wwTitleRed">
-                Meet the Team Behind WorkOurWings
+                Meet the Team Behind WorkOutWings
               </h2>
               <p className="m-4 text-lg leading-relaxed text-wwsecondarytext">
                 Our talented developers have worked tirelessly to bring you the
-                best experience with WorkOurWings. Get to know the faces behind
+                best experience with WorkOutWings. Get to know the faces behind
                 the code.
               </p>
             </div>
@@ -196,16 +197,32 @@ function LandingPage() {
             <div className="w-full px-4 mb-12 md:w-6/12 lg:w-3/12 lg:mb-0">
               <div className="px-6">
                 <img
-                  alt="Picture of Dev Saini"
+                  alt="Picture of Dev"
                   src={devProfileImage}
                   className="max-w-full mx-auto rounded-full shadow-lg grayscale"
                   style={{ maxWidth: "120px" }}
                 />
                 <div className="pt-6 text-center">
-                  <h5 className="flex flex-col text-xl font-bold">Dev Saini</h5>
+                  <h5 className="flex flex-col text-xl font-bold">Dev</h5>
                   <p className="mt-1 text-sm font-semibold text-gray-500 uppercase">
                     Software Developer
                   </p>
+                </div>
+              </div>
+            </div>
+            <div className="w-full px-4 mb-12 md:w-6/12 lg:w-3/12 lg:mb-0">
+              <div className="px-6">
+                <img
+                  alt="Picture of Shraddha"
+                  src={shraddhaProfileImage}
+                  width={120}
+                  height={120}
+                  loading="lazy"
+                  decoding="async"
+                  className="object-cover object-top w-[120px] h-[120px] mx-auto rounded-full shadow-lg grayscale"
+                />
+                <div className="pt-6 text-center">
+                  <h5 className="flex flex-col text-xl font-bold">Shraddha</h5>
                 </div>
               </div>
             </div>
