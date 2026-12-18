@@ -3,7 +3,7 @@ import { MdGeneratingTokens, MdLocationOn } from "react-icons/md";
 import { FaBookOpenReader } from "react-icons/fa6";
 import api from "../../api/axios.js";
 
-import homepageImage from "../../assets/images/homepage.jpg";
+import homepageImage from "../../assets/images/homepage.webp";
 import BlogSection from "../../components/Home/BlogSection.jsx";
 
 const Carousel = lazy(() => import("../../components/Home/Carousel.jsx"));

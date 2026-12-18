@@ -1,10 +1,10 @@
-import React, { useState, useEffect, lazy } from "react";
+import React, { useState, useEffect, useMemo, lazy } from "react";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useInView } from "react-intersection-observer";
 
 import "react-loading-skeleton/dist/skeleton.css";
 import api from "../../api/axios";
-import { debounce } from "lodash";
+import debounce from "lodash/debounce";
 import { toast } from "react-toastify";
 
 const GymCard = lazy(() => import("../../components/Search/GymCard"));
@@ -14,8 +14,6 @@ const GymCardSkeleton = lazy(() =>
 );
 
 const Search = () => {
-  const [gymsToRender, setGymsToRender] = useState([]);
-  const [displayedGyms, setDisplayedGyms] = useState([]);
   const [location, setLocation] = useState("");
   const [search, setSearch] = useState("");
   const [coordinates, setCoordinates] = useState({
@@ -76,9 +74,8 @@ const Search = () => {
   };
 
   // Debounced search handler
-  const debouncedSearch = debounce((value) => {
-    setSearch(value);
-  }, 300);
+  const debouncedSearch = useMemo(() => debounce(setSearch, 300), []);
+  useEffect(() => () => debouncedSearch.cancel(), [debouncedSearch]);
 
   // Handle sort change
   const handleSortChange = (sortCriteria) => {
@@ -96,7 +93,7 @@ const Search = () => {
   // Use React Query's useInfiniteQuery for API calls
   const { data, isFetchingNextPage, fetchNextPage, hasNextPage, isLoading } =
     useInfiniteQuery({
-      queryKey: ["gyms", search, sort, location, coordinates],
+      queryKey: ["gyms", sort, location, coordinates],
       queryFn: fetchGyms,
       getNextPageParam: (lastPage) =>
         lastPage.page < lastPage.totalPages ? lastPage.page + 1 : undefined,
@@ -104,28 +101,17 @@ const Search = () => {
 
   // Fetch the next page when the inView component comes into view
   useEffect(() => {
-    if (inView && hasNextPage) {
+    if (inView && hasNextPage && !isFetchingNextPage) {
       fetchNextPage();
     }
-  }, [inView, hasNextPage, fetchNextPage]);
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
 
-  // Update gyms to render when new data is fetched
-  useEffect(() => {
-    if (data) {
-      const newGyms = data.pages.flatMap((page) => page.gyms);
-      setGymsToRender(newGyms);
-    }
-  }, [data]);
-
-  // Filter gyms based on the search input
-  useEffect(() => {
-    const filteredGyms = search
-      ? gymsToRender.filter((gym) =>
-          gym.gym_name.toLowerCase().includes(search.toLowerCase())
-        )
-      : gymsToRender;
-    setDisplayedGyms(filteredGyms);
-  }, [search, gymsToRender]);
+  // Search filters loaded pages locally; it must not invalidate the API query.
+  const displayedGyms = useMemo(() => {
+    const gyms = data?.pages.flatMap((page) => page.gyms) ?? [];
+    const query = search.trim().toLowerCase();
+    return query ? gyms.filter((gym) => gym.gym_name.toLowerCase().includes(query)) : gyms;
+  }, [data, search]);
 
   // Handle location change from the search panel
   const handleLocationChange = (newLocation) => {
@@ -145,7 +131,7 @@ const Search = () => {
         onSortChange={handleSortChange}
       />
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 md:px-6">
-        {isLoading || gymsToRender.length === 0
+        {isLoading
           ? Array(6)
               .fill(null)
               .map((_, index) => <GymCardSkeleton key={index} />)
@@ -158,6 +144,9 @@ const Search = () => {
                 rating={gym.average_rating}
               />
             ))}
+        {!isLoading && displayedGyms.length === 0 && (
+          <p role="status">No matching gyms in the loaded results.</p>
+        )}
         <div ref={ref} />
         {isFetchingNextPage && <GymCardSkeleton />}
       </div>

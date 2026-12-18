@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import PropTypes from "prop-types";
-import gymFormImage from "../../assets/images/ownergymform.png";
+import gymFormImage from "../../assets/images/ownergymform.webp";
 import WelcomeModal from "./WelcomeModal";
 
 const GAP_FROM_TOP = 150;

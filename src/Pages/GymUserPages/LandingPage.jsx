@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import landingPageimage from "../../assets/landingPageImage.png";
-import shraddhaProfileImage from "../../assets/images/shraddha.jpeg";
-import devProfileImage from "../../assets/images/devsmile.jpg";
-import profilePic from "../../assets/profileP.jpg";
+import landingPageimage from "../../assets/landingPageImage.webp";
+import shraddhaProfileImage from "../../assets/images/shraddha.webp";
+import devProfileImage from "../../assets/images/devsmile.webp";
+import profilePic from "../../assets/profileP.webp";
 // there is className called width-change in this File. we need to increase its width to make the page more appealing
-import imageForlandingPage from "../../assets/images/ownergymform.png";
 function LandingPage() {
   return (
     <div className="pb-10 bg-grey-900">
@@ -129,7 +128,7 @@ function LandingPage() {
       {/* secttion 4 */}
       <div className="relative flex flex-col px-6 pt-2 sm:flex-row isolate lg:px-8">
         <div className="flex justify-center w-auto p-4 sm:w-2/4">
-          <img src={landingPageimage} className="h-64 md:h-80 lg:h-auto" />
+          <img loading="lazy" decoding="async" alt="Workout at a gym" src={landingPageimage} className="h-64 md:h-80 lg:h-auto" />
         </div>
 
         <div className="flex flex-col justify-center w-full gap-4 p-4 text-center md:text-start md:w-3/5 sm:w-2/5 text-wwTitleRed">
@@ -148,6 +147,11 @@ function LandingPage() {
           <div className="flex flex-col justify-start w-full py-4 md:flex-row">
             <span className="flex items-center justify-center w-full mb-2 md:w-[8%] md:justify-start md:ml-0 md:mb-0">
               <img
+                loading="lazy"
+                decoding="async"
+                width={28}
+                height={28}
+                alt="Yash Patil"
                 src={profilePic}
                 className="rounded-full w-7 h-7 bg-slate-300"
               />
@@ -179,9 +183,13 @@ function LandingPage() {
             <div className="w-full px-4 mb-12 md:w-6/12 lg:w-3/12 lg:mb-0">
               <div className="px-6">
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width={120}
+                  height={120}
                   alt="Picture of Muhammadh"
                   src="https://avatars.githubusercontent.com/u/57263951"
-                  className="max-w-full mx-auto rounded-full shadow-lg grayscale"
+                  className="object-cover w-[120px] h-[120px] mx-auto rounded-full shadow-lg grayscale"
                   style={{ maxWidth: "120px" }}
                 />
                 <div className="pt-6 text-center">
@@ -197,9 +205,13 @@ function LandingPage() {
             <div className="w-full px-4 mb-12 md:w-6/12 lg:w-3/12 lg:mb-0">
               <div className="px-6">
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width={120}
+                  height={120}
                   alt="Picture of Dev"
                   src={devProfileImage}
-                  className="max-w-full mx-auto rounded-full shadow-lg grayscale"
+                  className="object-cover w-[120px] h-[120px] mx-auto rounded-full shadow-lg grayscale"
                   style={{ maxWidth: "120px" }}
                 />
                 <div className="pt-6 text-center">

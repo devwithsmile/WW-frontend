@@ -3,7 +3,7 @@ import { useForm, Controller } from "react-hook-form";
 import { PiCurrencyInrLight } from "react-icons/pi";
 import PropTypes from "prop-types";
 import dataStates from "../../data/states.json";
-import indianPincodes from "indian-pincodes";
+import usePostcodeLookup from "../../hooks/usePostcodeLookup";
 
 const GAP_FROM_TOP = 150; // When submitting focusing on input will give 150 gap on top
 // Price-related constants
@@ -76,21 +76,7 @@ const GymForm2 = ({ onSubmit, initialData, onPrevious }) => {
   const watchImages = watch("images");
   const price = watch("price");
 
-  const handlePincodeChange = () => {
-    const pincode = getValues("pincode");
-
-    if (pincode && /^\d{6}$/.test(pincode)) {
-      const address = indianPincodes.getPincodeDetails(Number(pincode));
-      // console.log(address);
-      if (address) {
-        setValue("city", address.name);
-        setValue("state", address.state);
-        // console.log(getValues("pincode"));
-        // console.log(getValues("city"));
-        // console.log(getValues("state"));
-      }
-    }
-  };
+  const { handlePincodeChange, postcodeError } = usePostcodeLookup(getValues, setValue);
 
   // setting the price
   const handleSliderChange = (event) => {
@@ -319,6 +305,7 @@ const GymForm2 = ({ onSubmit, initialData, onPrevious }) => {
                     />
                   )}
                 />
+                {postcodeError && <p role="status" className="mt-1 text-sm text-amber-400">{postcodeError}</p>}
                 {errors.pincode && (
                   <p className="text-red-500 text-sm mt-1">
                     {errors.pincode.message}
