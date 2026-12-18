@@ -223,6 +223,9 @@ function LandingPage() {
                 />
                 <div className="pt-6 text-center">
                   <h5 className="flex flex-col text-xl font-bold">Shraddha</h5>
+                  <p className="mt-1 text-sm font-semibold text-gray-500 uppercase">
+                    Software Developer
+                  </p>
                 </div>
               </div>
             </div>
