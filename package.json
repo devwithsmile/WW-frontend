@@ -22,7 +22,6 @@
     "brotli-webpack-plugin": "^1.1.0",
     "dayjs": "^1.11.12",
     "dotenv": "^16.4.5",
-    "indian-pincodes": "^1.1.0",
     "jwt-decode": "^4.0.0",
     "lodash": "^4.17.21",
     "moment": "^2.30.1",

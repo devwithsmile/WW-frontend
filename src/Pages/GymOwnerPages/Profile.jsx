@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { PiCurrencyInrLight } from "react-icons/pi";
-import indianPincodes from "indian-pincodes";
+import usePostcodeLookup from "../../hooks/usePostcodeLookup";
 import api from "../../api/axios";
 import dataStates from "../../data/states.json";
 import { toast } from "react-toastify";
@@ -131,21 +131,7 @@ const Profile = () => {
     }
   }, [getValues]);
 
-  const handlePincodeChange = () => {
-    const pincode = getValues("pincode");
-
-    if (pincode && /^\d{6}$/.test(pincode)) {
-      const address = indianPincodes.getPincodeDetails(Number(pincode));
-      // console.log(address);
-      if (address) {
-        setValue("city", address.name);
-        setValue("state", address.state);
-        // console.log(getValues("pincode"));
-        // console.log(getValues("city"));
-        // console.log(getValues("state"));
-      }
-    }
-  };
+  const { handlePincodeChange, postcodeError } = usePostcodeLookup(getValues, setValue);
 
   // setting the price
   const handleSliderChange = (event) => {
@@ -465,6 +451,7 @@ const Profile = () => {
                     />
                   )}
                 />
+                {postcodeError && <p role="status" className="mt-1 text-sm text-amber-400">{postcodeError}</p>}
                 {errors.pincode && (
                   <p className="text-red-500 text-sm mt-1">
                     {errors.pincode.message}

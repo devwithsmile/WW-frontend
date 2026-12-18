@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { IoCloseSharp } from "react-icons/io5";
 import useAuth from "../../hooks/useAuth";
-import signin_img from "../../assets/images/signin.jpg";
+import signin_img from "../../assets/images/signin.webp";
 import api from "../../api/axios.js";
 
 const GoogleLoginButton = lazy(() =>

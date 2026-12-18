@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import imageforPage from "../../assets/images/signin.jpg";
+import imageforPage from "../../assets/images/signin.webp";
 import api from "../../api/axios";
 import moment from "moment";
 import { toast } from "react-toastify";

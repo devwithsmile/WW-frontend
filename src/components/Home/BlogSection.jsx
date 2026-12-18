@@ -55,6 +55,8 @@ function BlogSection() {
           >
             <div className="w-full flex justify-center items-center">
               <img
+                loading="lazy"
+                decoding="async"
                 src={blog.imageUrl}
                 alt={blog.title}
                 className="w-[20rem] max-w-none     object-cover"
